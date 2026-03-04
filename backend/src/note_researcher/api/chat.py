@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 from ..database import get_db
 from ..models.schemas import ChatStreamRequest
 from ..services import llm_service
+from ..services.search_service import get_context_for_chat
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -20,6 +21,13 @@ async def chat_stream(body: ChatStreamRequest):
     """Stream a chat completion via Server-Sent Events."""
 
     messages = [{"role": m.role, "content": m.content} for m in body.messages]
+
+    # RAG: inject relevant source context if notebook has sources
+    if body.notebook_id:
+        user_query = body.messages[-1].content if body.messages else ""
+        context = await get_context_for_chat(body.notebook_id, user_query)
+        if context:
+            messages.insert(0, {"role": "system", "content": context})
 
     async def generate():
         full_content = ""
