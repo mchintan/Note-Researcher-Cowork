@@ -1,0 +1,24 @@
+{
+  "name": "note-researcher-cowork",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "electron",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:frontend": "npm -w frontend run dev",
+    "dev:backend": "cd backend && python3 -m uv run uvicorn src.note_researcher.main:app --reload --port 8420",
+    "dev:electron": "npm -w electron run dev",
+    "build": "tsx scripts/build.ts",
+    "lint": "npm -w frontend run lint",
+    "typecheck": "npm -w frontend run typecheck && npm -w electron run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "tsx": "^4.0.0",
+    "wait-on": "^8.0.0"
+  }
+}

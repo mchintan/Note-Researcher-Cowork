@@ -39,3 +39,9 @@ coverage/
 # Misc
 *.sqlite3
 *.db
+
+# Python lock (optional to commit)
+backend/uv.lock
+
+# Electron
+electron/dist/

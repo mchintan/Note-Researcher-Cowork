@@ -1,0 +1,19 @@
+appId: com.noteresearcher.cowork
+productName: "Note Researcher Cowork"
+directories:
+  output: ../dist
+  buildResources: resources
+files:
+  - "dist/**/*"
+extraResources:
+  - from: "../frontend/.next/standalone"
+    to: "frontend"
+  - from: "../backend/dist"
+    to: "backend"
+mac:
+  target: [dmg, zip]
+  category: public.app-category.productivity
+win:
+  target: [nsis, portable]
+linux:
+  target: [AppImage, deb]
